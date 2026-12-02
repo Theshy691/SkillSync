@@ -15,7 +15,7 @@
   --ws-surface: var(--surface);
   --ws-surface-subtle: var(--surface-2);
   --ws-border: var(--border);
-  --ws-border-focus: rgba(255, 255, 255, 0.35);
+  --ws-border-focus: var(--ink-3);
   --ws-ink-primary: var(--ink);
   --ws-ink-secondary: var(--ink-2);
   --ws-ink-muted: var(--ink-3);
@@ -102,9 +102,8 @@ body {
 .workspace-app .field-error:empty { display: none; }
 .workspace-app #auditCredibilityBtn { color: var(--amber); background: var(--amber-light); border-color: var(--amber); }
 .workspace-app :is(.btn-command-primary, .btn-action-primary) { background-image: none; }
-.workspace-app .btn-action-primary { color: #fff; background-color: var(--sage); }
+.workspace-app .btn-action-primary { color: var(--action-ink); background-color: var(--action); }
 .workspace-app .btn-action-sky { background: var(--paper-2); color: var(--ink); border: 1px solid var(--border-2); }
-[data-theme="dark"] .workspace-app .btn-action-sky { background: var(--paper-2); color: #ffffff; border: 1px solid var(--border-2); }
 .workspace-app #results-container { scroll-margin-top: 20px; }
 .analysis-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .draft-recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--ink-3); font-size: 12px; }
@@ -385,21 +384,13 @@ body {
   padding: 12px 28px;
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
-  background-color: var(--sage);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.06) 100%);
-  border: 1px solid rgba(0, 0, 0, 0.18);
+  color: var(--action-ink);
+  background: var(--action);
+  border: 1px solid var(--action);
   border-radius: var(--ws-radius-md);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 8px 20px -4px rgba(0, 0, 0, 0.22);
   cursor: pointer;
   transition: var(--ws-transition-spring);
   letter-spacing: -0.01em;
-}
-
-[data-theme="dark"] .btn-command-primary {
-  background: #ffffff;
-  color: #050507;
-  box-shadow: none;
 }
 
 .btn-command-primary:hover {
@@ -413,14 +404,13 @@ body {
 
 .btn-command-primary .shortcut-badge {
   background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--action-ink);
+  border-color: rgb(255 255 255 / .25);
 }
 
 [data-theme="dark"] .btn-command-primary .shortcut-badge {
-  background: rgba(5, 5, 7, 0.08);
-  color: #050507;
-  border-color: rgba(5, 5, 7, 0.2);
+  background: rgb(0 0 0 / .06);
+  border-color: rgb(0 0 0 / .20);
 }
 
 .btn-command-agentic {

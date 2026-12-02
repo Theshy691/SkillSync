@@ -53,8 +53,8 @@
    ========================================================================= */
 
 .modal-spring-backdrop {
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   background-color: rgba(0, 0, 0, 0.82) !important;
   transition: opacity var(--motion-normal) ease;
 }
@@ -225,15 +225,15 @@
 }
 
 .resume-health-pill.active-success {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.3);
-  color: #10b981;
+  background: var(--sage-light);
+  border-color: var(--border);
+  color: var(--sage);
 }
 
 .resume-health-pill.active-warning {
-  background: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.3);
-  color: #f59e0b;
+  background: var(--amber-light);
+  border-color: var(--border);
+  color: var(--amber);
 }
 
 /* =========================================================================
@@ -259,23 +259,22 @@
 }
 
 .radar-polygon-target {
-  fill: rgba(59, 130, 246, 0.12);
-  stroke: #3b82f6;
+  fill: var(--sky-light);
+  stroke: var(--sky);
   stroke-width: 1.5;
   stroke-dasharray: 3 3;
   transition: all 0.4s var(--spring-snappy);
 }
 
 .radar-polygon-candidate {
-  fill: rgba(16, 185, 129, 0.22);
-  stroke: #10b981;
+  fill: var(--sage-light);
+  stroke: var(--sage);
   stroke-width: 2;
   transition: all 0.6s var(--spring-snappy);
-  filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.35));
 }
 
 .radar-vertex-dot {
-  fill: #10b981;
+  fill: var(--sage);
   stroke: var(--surface);
   stroke-width: 2;
   transition: transform 0.2s var(--spring-bouncy);
@@ -284,7 +283,7 @@
 
 .radar-vertex-dot:hover {
   transform: scale(1.6);
-  fill: #34d399;
+  fill: var(--sage-mid);
 }
 
 /* =========================================================================

@@ -54,7 +54,7 @@
   background: var(--surface);
   border: 1px solid var(--border-2);
   border-radius: 12px;
-  box-shadow: 0 16px 36px rgb(11 21 37 / .12);
+  box-shadow: 0 16px 36px rgb(0 0 0 / .16);
   overflow: hidden;
 }
 
@@ -167,7 +167,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--link);
+  background: var(--sage);
   transform: scaleX(var(--sample-coverage, .75));
   transform-origin: left;
 }

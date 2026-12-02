@@ -5,13 +5,13 @@ description: A resume comparison workspace for job seekers
 
 # SkillSync interface
 
-The interface centers on the candidate’s documents: resume, target role, comparison, and next steps. Use slate surfaces, blue actions, and clear typography across the homepage, workspace, and job explorer.
+The interface centers on the candidate’s documents: resume, target role, comparison, and next steps. Use grayscale surfaces, monochrome actions, and clear typography across the homepage, workspace, and job explorer.
 
 ## Color
 
-`assets/css/interface.css` owns the shared palette and preserves the saved theme choice. Dark mode starts with slate paper `#171b22`, ink `#eef2f8`, and blue actions `#c1d5f4`. Light mode uses cool off-white paper `#f6f8fb`, ink `#192438`, and deep blue actions `#153a70`.
+`assets/css/interface.css` owns the shared palette and preserves the saved theme choice. Dark mode layers near-black paper `#141414` with charcoal surfaces and white actions. Light mode uses paper `#fafafa`, white surfaces, and near-black actions.
 
-Use amber for requirements to review, rose for errors, and sage for supported matches. Combine color with readable text and avoid ungrounded decorative bloat or fake metrics.
+Use muted sage for matches, amber for gaps, rose for errors, and steel blue where a chart needs a second series. Pair every status with text. Use gray for navigation, filters, application counts, and report dimensions.
 
 ## Type and layout
 
