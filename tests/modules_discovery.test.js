@@ -23,6 +23,7 @@ describe('Standalone Job Discovery Engine Module Tests', () => {
       id: 'job-2',
       title: 'Distributed Systems Backend Engineer',
       company_name: 'Stripe',
+      location: 'San Francisco, CA',
       tags: ['Go', 'PostgreSQL', 'Docker'],
       remote: false,
       description: 'Scale payment infrastructure.'
@@ -60,7 +61,7 @@ describe('Standalone Job Discovery Engine Module Tests', () => {
   });
 
   describe('filterJobs', () => {
-    test('filters jobs by free-text search across title, company, or tags', () => {
+    test('filters jobs by free-text search across title, company, location, or tags', () => {
       const byCompany = filterJobs(mockJobs, { query: 'stripe' });
       expect(byCompany).toHaveLength(1);
       expect(byCompany[0].company_name).toBe('Stripe');
@@ -68,6 +69,7 @@ describe('Standalone Job Discovery Engine Module Tests', () => {
       const byTag = filterJobs(mockJobs, { query: 'react' });
       expect(byTag).toHaveLength(1);
       expect(byTag[0].title).toContain('Frontend');
+      expect(filterJobs(mockJobs, { query: 'san francisco' })).toEqual([mockJobs[1]]);
     });
 
     test('filters by remoteOnly flag', () => {

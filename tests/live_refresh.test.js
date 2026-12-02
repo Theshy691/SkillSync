@@ -11,7 +11,6 @@ window.SkillSyncPlatformJobs = require('../assets/js/modules/platform_jobs.js');
 
 const {
   FALLBACK_PUBLIC_JOBS,
-  synthesizeClientOpportunities,
   cleanJobDescription: cleanDiscoveryJobDesc,
   openJobModal,
   loadJobs,
@@ -42,8 +41,7 @@ describe('Dynamic Job Offer Generation & Live Refresh Test Suite', () => {
       <div id="discoveryJobGrid"></div>
       <div id="discoveryPagination"></div>
       <span id="pageIndicatorText"></span>
-      <span id="pulseText"></span>
-      <span id="discoveryLastSync"></span>
+      <p id="discoverySampleNotice" hidden>Sample roles</p>
       <button id="discoveryRefreshBtn">
         <svg id="discoveryRefreshIcon"></svg>
       </button>
@@ -66,21 +64,6 @@ describe('Dynamic Job Offer Generation & Live Refresh Test Suite', () => {
   });
 
   describe('Client Dynamic Opportunity Synthesizer', () => {
-    test('generates fresh opportunities marked with is_new and relative timestamps', () => {
-      const freshOffers = synthesizeClientOpportunities();
-      expect(Array.isArray(freshOffers)).toBe(true);
-      expect(freshOffers.length).toBeGreaterThanOrEqual(3);
-
-      freshOffers.forEach(job => {
-        expect(job.is_new).toBe(true);
-        expect(job.relative_time).toBeDefined();
-        expect(job.company_name).toBeDefined();
-        expect(job.tags.length).toBeGreaterThan(0);
-        expect(job.remote).toBe(true);
-        expect(job.salary).toMatch(/\$[0-9,]+/);
-      });
-    });
-
     test('generates fresh console workspace opportunities with is_new: true', () => {
       const consoleOffers = synthesizeConsoleOpportunities();
       expect(Array.isArray(consoleOffers)).toBe(true);
@@ -126,14 +109,14 @@ describe('Dynamic Job Offer Generation & Live Refresh Test Suite', () => {
       expect(firstCardHtml).toContain('Anthropic');
     });
 
-    test('loadJobs populates market pulse and updates last sync timestamp on refresh', async () => {
+    test('refresh shows real jobs and excludes generated listings from older responses', async () => {
       global.fetch = jest.fn().mockResolvedValueOnce({
         ok: true,
         json: async () => ({
           success: true,
           jobs: [
             {
-              id: 'dyn-vercel-1',
+              id: 'verified-vercel-1',
               title: 'Senior Next.js Architect',
               company_name: 'Vercel',
               location: 'Remote',
@@ -143,22 +126,17 @@ describe('Dynamic Job Offer Generation & Live Refresh Test Suite', () => {
               is_new: true,
               relative_time: 'Just now',
               description: 'Build edge platforms.'
-            }
-          ],
-          market_pulse: {
-            trending_skills: ['Next.js 15', 'Kubernetes', 'Go'],
-            salary_median: '$165,000'
-          }
+            },
+            { id: 'dyn-example-1', title: 'Generated posting' },
+            { id: 'job-fallback-101', title: 'Legacy example' }
+          ]
         })
       });
 
       await loadJobs(true);
 
-      const pulseText = document.getElementById('pulseText');
-      const lastSync = document.getElementById('discoveryLastSync');
-
-      expect(pulseText.textContent).toContain('Trending: Next.js 15 · Kubernetes · Go');
-      expect(lastSync.textContent).toBe('Updated just now');
+      expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('fresh=1'));
+      expect(document.getElementById('discoverySampleNotice').hidden).toBe(true);
 
       const grid = document.getElementById('discoveryJobGrid');
       expect(grid.children.length).toBe(1);
@@ -166,16 +144,17 @@ describe('Dynamic Job Offer Generation & Live Refresh Test Suite', () => {
       expect(grid.children[0].innerHTML).toContain('Compare resume');
     });
 
-    test('falls back to synthesized fresh opportunities when fetch fails or offline', async () => {
+    test('uses labeled sample roles when the job feed is unavailable', async () => {
       global.fetch = jest.fn().mockRejectedValueOnce(new Error('Network offline'));
 
       await loadJobs(true);
 
       const grid = document.getElementById('discoveryJobGrid');
       expect(grid.children.length).toBeGreaterThan(0);
-      // First card will be one of the synthesized dynamic opportunities
-      expect(grid.children[0].innerHTML).toContain('Compare resume');
-      expect(document.getElementById('discoveryLastSync').textContent).toBe('Updated just now');
+      expect(grid.children[0].textContent).toContain('Sample role');
+      expect(grid.children[0].textContent).toContain('Compare resume');
+      expect(document.getElementById('discoverySampleNotice').hidden).toBe(false);
+      expect(document.getElementById('discoveryCountText').textContent).toContain('sample roles');
     });
   });
 

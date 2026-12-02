@@ -5,12 +5,14 @@
  * @jest-environment jsdom
  */
 
+const fs = require('fs');
+const path = require('path');
+
 // Load discovery engine and platform jobs modules globally
 require('../assets/js/modules/discovery_engine.js');
 window.SkillSyncPlatformJobs = require('../assets/js/modules/platform_jobs.js');
 
 const {
-  FALLBACK_PUBLIC_JOBS,
   setJobs,
   applyFilters,
   renderCards,
@@ -23,6 +25,28 @@ const {
   handlePlatformSwitch,
   handleExternalJobImport
 } = require('../assets/js/discovery.js');
+
+const listings = [
+  {
+    id: 'listing-1',
+    title: 'Senior Frontend Engineer',
+    company_name: 'Design Tools Co',
+    location: 'Remote',
+    remote: true,
+    salary: '$140,000–$185,000',
+    tags: ['React', 'TypeScript'],
+    description: 'Build accessible component libraries with React.'
+  },
+  {
+    id: 'listing-2',
+    title: 'Distributed Systems Engineer',
+    company_name: 'Payments Co',
+    location: 'San Francisco',
+    remote: false,
+    tags: ['Go', 'PostgreSQL'],
+    description: 'Build distributed infrastructure for payment services.'
+  }
+];
 
 describe('Public Job Explorer Page Test Suite', () => {
   beforeEach(() => {
@@ -73,7 +97,7 @@ describe('Public Job Explorer Page Test Suite', () => {
         <div id="modalDescription"></div>
       </div>
     `;
-    setJobs(FALLBACK_PUBLIC_JOBS);
+    setJobs(listings);
   });
 
   describe('Theme Controller', () => {
@@ -146,28 +170,29 @@ describe('Public Job Explorer Page Test Suite', () => {
   });
 
   describe('Job Rendering & Filter Application', () => {
-    test('renders job cards with titles, company names, and salary chips', () => {
+    test('renders job cards with the role, company, and listed salary', () => {
       applyFilters();
 
       const grid = document.getElementById('discoveryJobGrid');
       expect(grid.children.length).toBeGreaterThan(0);
 
       const firstCard = grid.children[0];
-      expect(firstCard.innerHTML).toContain('Vercel');
+      expect(firstCard.innerHTML).toContain('Design Tools Co');
       expect(firstCard.innerHTML).toContain('Senior Frontend Engineer');
-      expect(firstCard.innerHTML).toContain('View Details');
-      expect(firstCard.innerHTML).toContain('Compare resume');
+      expect(firstCard.innerHTML).toContain('View details');
+      expect(firstCard.textContent).toContain('$140,000–$185,000');
+      expect(firstCard.textContent).toContain('Compare resume');
     });
 
     test('filters cards dynamically by keyword query', () => {
       const searchInput = document.getElementById('discoverySearchInput');
-      searchInput.value = 'Stripe';
+      searchInput.value = 'Payments Co';
 
       applyFilters();
 
       const grid = document.getElementById('discoveryJobGrid');
       expect(grid.children.length).toBe(1);
-      expect(grid.children[0].innerHTML).toContain('Stripe');
+      expect(grid.children[0].innerHTML).toContain('Payments Co');
       expect(grid.children[0].innerHTML).toContain('Distributed Systems');
     });
 
@@ -186,7 +211,7 @@ describe('Public Job Explorer Page Test Suite', () => {
 
   describe('Job Detail Modal Lifecycle & Cross-Platform Comparator', () => {
     test('openJobModal displays modal and configures cross-platform comparator links', () => {
-      const sampleJob = FALLBACK_PUBLIC_JOBS[0];
+      const sampleJob = listings[0];
       openJobModal(sampleJob);
 
       const modal = document.getElementById('jobDetailModal');
@@ -202,7 +227,7 @@ describe('Public Job Explorer Page Test Suite', () => {
     });
 
     test('closeJobModal hides modal display', () => {
-      openJobModal(FALLBACK_PUBLIC_JOBS[0]);
+      openJobModal(listings[0]);
       closeJobModal();
 
       const modal = document.getElementById('jobDetailModal');
@@ -215,7 +240,7 @@ describe('Public Job Explorer Page Test Suite', () => {
       delete window.location;
       window.location = { href: '' };
 
-      const sampleJob = FALLBACK_PUBLIC_JOBS[1];
+      const sampleJob = listings[1];
       transferJobToAts(sampleJob);
 
       const saved = JSON.parse(localStorage.getItem('skillsync_pending_job_scan'));
@@ -237,4 +262,31 @@ describe('Public Job Explorer Page Test Suite', () => {
       expect(searchInput.select).toHaveBeenCalled();
     });
   });
+});
+
+test('discovery.js prefills search input and remote toggle from URL parameters', () => {
+  const jobsHtml = fs.readFileSync(path.resolve(__dirname, '../jobs.html'), 'utf8');
+  const discoveryJs = fs.readFileSync(path.resolve(__dirname, '../assets/js/discovery.js'), 'utf8');
+  const engineJs = fs.readFileSync(path.resolve(__dirname, '../assets/js/modules/discovery_engine.js'), 'utf8');
+  const platformJs = fs.readFileSync(path.resolve(__dirname, '../assets/js/modules/platform_jobs.js'), 'utf8');
+
+  const originalLocation = window.location;
+  delete window.location;
+  window.location = { href: 'http://localhost/jobs.html?q=Kubernetes&remote=1', search: '?q=Kubernetes&remote=1' };
+
+  window.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
+  document.documentElement.innerHTML = jobsHtml;
+
+  try {
+    window.eval(engineJs);
+    window.eval(platformJs);
+    window.eval(discoveryJs);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    expect(document.getElementById('discoverySearchInput').value).toBe('Kubernetes');
+    expect(document.getElementById('discoveryRemoteToggle').checked).toBe(true);
+  } finally {
+    window.location = originalLocation;
+    delete window.fetch;
+  }
 });

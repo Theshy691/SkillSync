@@ -6,71 +6,66 @@
 (function () {
   'use strict';
 
-  // Fallback catalog for zero-network / local environments
+  // Sample roles for trying the comparison when the job feed is unavailable.
   const FALLBACK_PUBLIC_JOBS = [
     {
       id: 'pub-job-1',
       title: 'Senior Frontend Engineer (React & TypeScript)',
-      company_name: 'Vercel',
+      is_sample: true,
       location: 'Remote (Global)',
       remote: true,
-      salary: '$140,000 - $185,000',
       tags: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GraphQL'],
       description: "Architect high-performance web applications using React, Next.js, and TypeScript.\n\nQualifications:\n- 4+ years of production experience with React and TypeScript.\n- Deep understanding of server-side rendering, static generation, and web performance optimization."
     },
     {
       id: 'pub-job-2',
       title: 'Distributed Systems Backend Engineer',
-      company_name: 'Stripe',
+      is_sample: true,
       location: 'San Francisco, CA / Remote',
       remote: true,
-      salary: '$150,000 - $195,000',
       tags: ['Go', 'PostgreSQL', 'Docker', 'AWS', 'Redis', 'REST API'],
       description: "Build robust payment infrastructure and high-concurrency ledger processing systems.\n\nQualifications:\n- 3+ years experience with Go or Java.\n- Strong background in relational database architecture, distributed locking, and fault tolerance."
     },
     {
       id: 'pub-job-3',
       title: 'AI Applications & Full-Stack Engineer',
-      company_name: 'Anthropic',
+      is_sample: true,
       location: 'San Francisco, CA / Remote',
       remote: true,
-      salary: '$175,000 - $230,000',
       tags: ['Python', 'TypeScript', 'React', 'FastAPI', 'LLM', 'Vector Database'],
       description: "Build developer platforms, prompt evaluation pipelines, and agentic workflows around frontier LLMs.\n\nQualifications:\n- Proficiency in Python (FastAPI/LangChain) and TypeScript (React).\n- Experience working with embedding vectors, retrieval-augmented generation (RAG), and model APIs."
     },
     {
       id: 'pub-job-4',
       title: 'Cloud DevOps & Platform Reliability Engineer',
-      company_name: 'HashiCorp',
+      is_sample: true,
       location: 'Remote (US & Canada)',
       remote: true,
-      salary: '$145,000 - $190,000',
       tags: ['Kubernetes', 'Terraform', 'Docker', 'AWS', 'CI/CD', 'Linux'],
       description: "Maintain multi-region cloud infrastructure and automated deployment pipelines.\n\nQualifications:\n- 3+ years experience with Kubernetes clusters, Terraform infrastructure-as-code, and AWS/GCP.\n- Strong Linux systems administration and bash automation skills."
     },
     {
       id: 'pub-job-5',
       title: 'Backend Engineer (Python & High-Throughput APIs)',
-      company_name: 'Datadog',
+      is_sample: true,
       location: 'New York, NY / Remote',
       remote: true,
-      salary: '$155,000 - $205,000',
       tags: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Kafka', 'Docker'],
       description: "Scale high-throughput telemetry ingestion services handling billions of events per day.\n\nQualifications:\n- Proficient in Python systems programming and async frameworks.\n- Experience with Apache Kafka message brokers and Redis caching."
     },
     {
       id: 'pub-job-6',
       title: 'Lead Full-Stack Architect',
-      company_name: 'Linear',
+      is_sample: true,
       location: 'Remote (Worldwide)',
       remote: true,
-      salary: '$165,000 - $220,000',
       tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'WebSockets'],
       description: "Craft hyper-fast collaborative issue tracking applications with offline-first synchronization.\n\nQualifications:\n- 5+ years of full-stack TypeScript engineering.\n- Expertise in WebSocket real-time syncing and frontend state management."
     }
   ];
 
   let rawJobs = [];
+  let usingSampleJobs = false;
   let filteredJobs = [];
   let currentPage = 1;
   const PER_PAGE = 6;
@@ -104,7 +99,7 @@
         activeStatus.style.color = 'var(--accent)';
       }
       if (searchInput && !searchInput.value) {
-        searchInput.placeholder = 'Search by role, company (e.g. Stripe, Vercel), or tech stack (e.g. React, Python)...';
+        searchInput.placeholder = 'Role, skill, company, or location';
       }
     } else {
       if (banner) banner.style.display = 'block';
@@ -236,71 +231,29 @@
     }
   }
 
-  function synthesizeClientOpportunities() {
-    const companies = [
-      { name: 'Anthropic', domain: 'Frontier AI Research', tech: ['Python', 'FastAPI', 'Vector DB', 'Claude API'], salary: '$185,000 - $245,000' },
-      { name: 'Linear', domain: 'High-Velocity Project Tools', tech: ['React', 'TypeScript', 'Node.js', 'WebSockets'], salary: '$160,000 - $210,000' },
-      { name: 'Supabase', domain: 'Open Source Cloud Postgres', tech: ['PostgreSQL', 'Go', 'TypeScript', 'Docker'], salary: '$150,000 - $195,000' },
-      { name: 'Cursor', domain: 'AI Developer Environments', tech: ['TypeScript', 'Rust', 'Python', 'LLM APIs'], salary: '$180,000 - $240,000' },
-      { name: 'Stripe', domain: 'Global Financial Infrastructure', tech: ['Go', 'PostgreSQL', 'Docker', 'AWS'], salary: '$165,000 - $215,000' },
-      { name: 'Vercel', domain: 'Frontend Cloud & Edge Platforms', tech: ['React', 'Next.js', 'TypeScript', 'Rust'], salary: '$155,000 - $205,000' }
-    ];
-    const titles = [
-      'Senior Frontend Engineer (React & Next.js)',
-      'Distributed Systems Core Engineer',
-      'Staff AI Agents & Prompt Systems Engineer',
-      'Lead Full-Stack Product Architect',
-      'Cloud Platform Reliability & DevOps Lead'
-    ];
-    const shuffled = [...companies].sort(() => 0.5 - Math.random());
-    return shuffled.slice(0, 3).map((c, i) => ({
-      id: `client-dyn-${c.name.toLowerCase()}-${Date.now()}-${i}`,
-      title: titles[(i + Math.floor(Math.random() * titles.length)) % titles.length],
-      company_name: c.name,
-      location: 'Remote (Worldwide)',
-      remote: true,
-      salary: c.salary,
-      tags: c.tech,
-      relative_time: i === 0 ? 'Just now' : `${(i + 1) * 3}m ago`,
-      is_new: true,
-      description: `${c.name} is hiring for our ${c.domain} group. Build mission-critical systems with ${c.tech.join(', ')}.`
-    }));
-  }
-
   async function loadJobs(forceFresh = false) {
-    const loadingEl = document.getElementById('discoveryLoading');
-    const pulseText = document.getElementById('pulseText');
-    const lastSyncEl = document.getElementById('discoveryLastSync');
-    const refreshIcon = document.getElementById('discoveryRefreshIcon');
-
-    if (refreshIcon) refreshIcon.classList.add('is-spinning');
+    const loading = document.getElementById('discoveryLoading');
+    const refresh = document.getElementById('discoveryRefreshBtn');
+    if (loading) loading.style.display = 'block';
+    if (refresh) refresh.disabled = true;
 
     try {
-      const res = await fetch(`backend/jobs.php?limit=50&fresh=1&t=${Date.now()}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && Array.isArray(data.jobs) && data.jobs.length > 0) {
-          rawJobs = data.jobs;
-          if (data.market_pulse) {
-            if (pulseText && Array.isArray(data.market_pulse.trending_skills)) {
-              pulseText.textContent = `Trending: ${data.market_pulse.trending_skills.slice(0, 3).join(' · ')}`;
-            }
-            if (lastSyncEl) {
-              lastSyncEl.textContent = 'Updated just now';
-            }
-          }
-        } else {
-          rawJobs = [...synthesizeClientOpportunities(), ...FALLBACK_PUBLIC_JOBS];
-        }
-      } else {
-        rawJobs = [...synthesizeClientOpportunities(), ...FALLBACK_PUBLIC_JOBS];
-      }
+      const query = forceFresh ? `&fresh=1&t=${Date.now()}` : '';
+      const response = await fetch(`backend/jobs.php?limit=50${query}`);
+      if (!response.ok) throw new Error('Job feed unavailable');
+      const data = await response.json();
+      if (!Array.isArray(data?.jobs) || data.source === 'fallback') throw new Error('Job feed unavailable');
+
+      // Older feed responses mix generated and fallback entries into real listings.
+      rawJobs = data.jobs.filter(job => job && !job.is_sample && !/^(?:dyn-|job-fallback-)/.test(job.id));
+      if (data.jobs.length && !rawJobs.length) throw new Error('Job feed unavailable');
+      usingSampleJobs = false;
     } catch (_) {
-      rawJobs = [...synthesizeClientOpportunities(), ...FALLBACK_PUBLIC_JOBS];
+      rawJobs = FALLBACK_PUBLIC_JOBS;
+      usingSampleJobs = true;
     } finally {
-      if (loadingEl) loadingEl.style.display = 'none';
-      if (refreshIcon) refreshIcon.classList.remove('is-spinning');
-      if (lastSyncEl) lastSyncEl.textContent = 'Updated just now';
+      if (loading) loading.style.display = 'none';
+      if (refresh) refresh.disabled = false;
       applyFilters();
     }
   }
@@ -361,8 +314,12 @@
 
     grid.innerHTML = '';
 
+    const sampleNotice = document.getElementById('discoverySampleNotice');
+    if (sampleNotice) sampleNotice.hidden = !usingSampleJobs;
     if (countText) {
-      countText.textContent = `Showing ${filteredJobs.length} active opportunities`;
+      const count = filteredJobs.length;
+      const label = usingSampleJobs ? 'sample role' : 'job';
+      countText.textContent = `${count} ${label}${count === 1 ? '' : 's'}`;
     }
 
     if (filteredJobs.length === 0) {
@@ -380,61 +337,25 @@
       const card = document.createElement('article');
       card.className = 'job-card';
 
-      const tagsHtml = (job.tags || []).slice(0, 3).map(t => `<span class="tag-badge">${escapeHtml(t)}</span>`).join('');
-      const salaryText = job.salary ? escapeHtml(job.salary) : 'Competitive';
-      const locText = job.location ? escapeHtml(job.location) : (job.remote ? 'Remote' : 'On-Site');
-
-      let snippet = '';
-      if (job.description) {
-        snippet = cleanJobDescription(job.description).replace(/\s+/g, ' ').trim();
-        if (snippet.length > 130) snippet = snippet.slice(0, 127) + '...';
-      }
-
-      let matchBadgeHtml = '';
-      if (typeof job.match_score === 'number') {
-        if (job.match_score >= 78) {
-          matchBadgeHtml = `<span class="chip chip-match-high"><span class="live-pulse-sm"></span> ${job.match_score}% Match</span>`;
-        } else if (job.match_score >= 55) {
-          matchBadgeHtml = `<span class="chip chip-match-mid"><span class="live-pulse-sm" style="background:#f59e0b; box-shadow:0 0 0 2px rgba(245,158,11,0.2);"></span> ${job.match_score}% Match</span>`;
-        } else {
-          matchBadgeHtml = `<span class="chip chip-match-reach">${job.match_score}% Match</span>`;
-        }
-      }
+      const tags = (job.tags || []).slice(0, 3);
+      const salary = job.salary === 'Competitive' ? '' : job.salary;
+      const location = job.location || (job.remote ? 'Remote' : '');
+      const match = typeof job.match_score === 'number' ? `${job.match_score}% match` : '';
+      const snippet = cleanJobDescription(job.description || '').split(/\n\s*\n/, 1)[0].replace(/\s+/g, ' ').trim();
+      const metadata = [job.company_name, location, salary, match].filter(Boolean);
+      const tagsHtml = tags.map(tag => `<span class="tag-badge">${escapeHtml(tag)}</span>`).join('');
 
       card.innerHTML = `
         <div>
-          <div class="card-header">
-            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <span class="company-title">${escapeHtml(job.company_name || 'Tech Co')}</span>
-              ${matchBadgeHtml}
-            </div>
-            ${job.remote ? '<span class="chip chip-remote"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Remote</span>' : ''}
-          </div>
+          ${job.is_sample ? '<p class="job-sample-label">Sample role</p>' : ''}
           <h3 class="role-title">${escapeHtml(job.title)}</h3>
-          ${snippet ? `<p class="job-snippet">${escapeHtml(snippet)}</p>` : ''}
-          <div class="job-meta-chips">
-            <span class="chip">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              ${locText}
-            </span>
-            <span class="chip chip-salary">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              ${salaryText}
-            </span>
-          </div>
-          <div class="tag-cloud">
-            ${tagsHtml}
-          </div>
+          ${metadata.length ? `<div class="job-row-meta">${metadata.map(item => `<span>${escapeHtml(item)}</span>`).join('')}</div>` : ''}
+          ${snippet ? `<p class="job-snippet">${escapeHtml(snippet.length > 140 ? snippet.slice(0, 139).trimEnd() + '…' : snippet)}</p>` : ''}
+          ${tagsHtml ? `<div class="tag-cloud">${tagsHtml}</div>` : ''}
         </div>
         <div class="card-actions">
-          <button type="button" class="btn-card btn-card-secondary btn-quick-view" data-job-id="${escapeHtml(job.id)}">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-            View Details
-          </button>
-          <button type="button" class="btn-card btn-card-primary btn-scan-ats" data-job-id="${escapeHtml(job.id)}">
-            <span>Compare resume</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </button>
+          <button type="button" class="btn-card btn-card-secondary btn-quick-view" data-job-id="${escapeHtml(job.id)}">View details</button>
+          <button type="button" class="btn-card btn-card-primary btn-scan-ats" data-job-id="${escapeHtml(job.id)}">Compare resume</button>
         </div>
       `;
 
@@ -493,19 +414,25 @@
     const modal = document.getElementById('jobDetailModal');
     if (!modal) return;
 
-    document.getElementById('modalCompany').textContent = job.company_name || 'Tech Company';
+    const sampleNotice = document.getElementById('modalSampleNotice');
+    if (sampleNotice) sampleNotice.hidden = !job.is_sample;
+    document.getElementById('modalCompany').textContent = job.company_name || '';
     document.getElementById('modalRoleTitle').textContent = job.title;
-    document.getElementById('modalLocation').textContent = job.location || (job.remote ? 'Remote' : 'Location Not Specified');
-    document.getElementById('modalSalary').textContent = job.salary || 'Competitive';
+    document.getElementById('modalLocation').textContent = job.location || (job.remote ? 'Remote' : '');
+    document.getElementById('modalSalary').textContent = job.salary === 'Competitive' ? '' : job.salary || '';
 
     const tagsEl = document.getElementById('modalTags');
     if (tagsEl) {
-      tagsEl.innerHTML = (job.tags || []).map(t => `<span class="tag-badge" style="font-size: 0.82rem; padding: 0.25rem 0.65rem;">${escapeHtml(t)}</span>`).join('');
+      const tags = job.tags || [];
+      tagsEl.innerHTML = tags.map(tag => `<span class="tag-badge">${escapeHtml(tag)}</span>`).join('');
+      tagsEl.hidden = tags.length === 0;
+      const skillsHeading = document.getElementById('modalSkillsHeading');
+      if (skillsHeading) skillsHeading.hidden = tagsEl.hidden;
     }
 
     const descEl = document.getElementById('modalDescription');
     if (descEl) {
-      descEl.textContent = cleanJobDescription(job.description) || 'Full description available on external listing.';
+      descEl.textContent = cleanJobDescription(job.description) || 'No description was provided.';
     }
 
     const platformEngine = window.SkillSyncPlatformJobs;
@@ -679,18 +606,7 @@
       });
     }
 
-    const refreshBtn = document.getElementById('discoveryRefreshBtn');
-    const refreshIcon = document.getElementById('discoveryRefreshIcon');
-    if (refreshBtn) {
-      refreshBtn.addEventListener('click', async () => {
-        if (refreshIcon) refreshIcon.classList.add('is-spinning');
-        await loadJobs(true);
-        if (refreshIcon) refreshIcon.classList.remove('is-spinning');
-        if (typeof showToast === 'function') {
-          showToast('Refreshed! Found new opportunities.', 'success', 2500);
-        }
-      });
-    }
+    document.getElementById('discoveryRefreshBtn')?.addEventListener('click', () => loadJobs(true));
 
     if (closeBtn) closeBtn.addEventListener('click', closeJobModal);
     if (closeBtnBottom) closeBtnBottom.addEventListener('click', closeJobModal);
@@ -730,6 +646,7 @@
   function setJobs(jobs) {
     if (Array.isArray(jobs)) {
       rawJobs = jobs;
+      usingSampleJobs = jobs.length > 0 && jobs.every(job => job?.is_sample);
       applyFilters();
     }
   }
@@ -738,6 +655,17 @@
   if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = params.get('q');
+        const initialRemote = params.get('remote');
+        const searchInput = document.getElementById('discoverySearchInput');
+        const remoteToggle = document.getElementById('discoveryRemoteToggle');
+        if (initialQ && searchInput) searchInput.value = initialQ;
+        if (remoteToggle && (initialRemote === '1' || initialRemote === 'true')) {
+          remoteToggle.checked = true;
+        }
+      } catch (_) {}
       initListeners();
       updatePlatformView();
       loadJobs();
@@ -748,7 +676,6 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       FALLBACK_PUBLIC_JOBS,
-      synthesizeClientOpportunities,
       cleanJobDescription,
       loadJobs,
       setJobs,

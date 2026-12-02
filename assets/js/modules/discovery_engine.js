@@ -78,10 +78,11 @@
       if (query) {
         const titleMatch = (job.title || '').toLowerCase().includes(query);
         const companyMatch = (job.company_name || '').toLowerCase().includes(query);
+        const locationMatch = (job.location || '').toLowerCase().includes(query);
         const descMatch = (job.description || '').toLowerCase().includes(query);
         const tagMatch = Array.isArray(job.tags) && job.tags.some(t => String(t).toLowerCase().includes(query));
 
-        if (!titleMatch && !companyMatch && !descMatch && !tagMatch) {
+        if (!titleMatch && !companyMatch && !locationMatch && !descMatch && !tagMatch) {
           return false;
         }
       }
