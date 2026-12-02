@@ -1,55 +1,163 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
   <meta charset="UTF-8">
-  <script src="assets/js/modules/interface.js?v=5.1.5"></script>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f6">
-  <title>SkillSync | A clearer path to your next role</title>
-  <meta name="description" content="Compare your resume with a target job, understand the skill gaps, and build a more focused application with SkillSync.">
+  <meta name="theme-color" content="#171b22">
+  <meta name="description" content="Compare your resume with a job description and see which skills are covered and which need a closer look.">
+  <title>SkillSync | Compare your resume with a job</title>
+  <script src="assets/js/modules/interface.js?v=6.2.0"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/interface.css?v=5.1.5">
-  <link rel="stylesheet" href="assets/css/landing_motion.css?v=5.1.6">
-  <script defer src="assets/js/landing_motion.js?v=5.1.6"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/interface.css?v=6.2.0">
+  <link rel="stylesheet" href="assets/css/landing_hero.css?v=6.3.0">
+  <script src="assets/js/landing_hero.js?v=6.3.0" defer></script>
 </head>
 <body class="skillsync-site marketing-site">
   <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" id="siteNav">
-  <div class="site-header-inner page-width">
-    <a class="wordmark" href="index.html" aria-label="SkillSync home"><span class="brand-symbol" aria-hidden="true">s</span>SkillSync</a>
-    <nav class="site-primary-nav" id="marketingLinks" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="app.html">Workspace</a><a href="jobs.html">Explore jobs</a></nav>
-    <div class="site-header-actions"><button class="theme-control" id="themeBtn" data-theme-toggle="" type="button" aria-label="Switch to dark mode"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 13A8.5 8.5 0 0111 3.5 8.5 8.5 0 1020.5 13Z"></path></svg><span class="sr-only" id="themeBtnLabel" data-theme-label="">Light mode</span></button><button class="menu-control" id="marketingMenuBtn" type="button" aria-expanded="false" aria-controls="marketingLinks" aria-label="Open navigation"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></div>
-  </div>
-</header>
-  <main id="main-content">
-    <section class="ss-hero page-width" aria-labelledby="hero-title">
-      <div class="ss-hero-copy">
-
-        <h1 id="hero-title">See how your resume matches the job.</h1>
-        <p class="ss-lead">Bring your experience and a role you want. Find what aligns, see what’s missing, and know where to focus before you apply.</p>
-        <div class="ss-hero-actions"><a class="ss-button" href="app.html">Compare my resume <span aria-hidden="true">↗</span></a><a class="ss-button ss-button-secondary" href="app.html?demo=1&amp;sample=fullstack">Try a sample</a></div>
-        <p class="action-note">Explore the sample without an account. Your own AI comparisons require sign in.</p>
-
+  <header class="site-header" id="siteNav">
+    <div class="site-header-inner page-width">
+      <a class="wordmark" href="index.html" aria-label="SkillSync home"><span class="brand-symbol" aria-hidden="true">S</span>SkillSync</a>
+      <nav class="site-primary-nav" id="marketingLinks" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="app.html">Workspace</a>
+        <a href="jobs.html">Explore jobs</a>
+      </nav>
+      <div class="site-header-actions">
+        <button class="theme-control" id="themeBtn" data-theme-toggle type="button" aria-label="Switch to light mode"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 13A8.5 8.5 0 0111 3.5 8.5 8.5 0 1020.5 13Z"></path></svg></button>
+        <button class="menu-control" id="marketingMenuBtn" type="button" aria-expanded="false" aria-controls="marketingLinks" aria-label="Open navigation"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
       </div>
-      <div class="comparison-preview focus-board" data-landing-motion="" role="region" aria-labelledby="preview-title">
-        <div class="preview-topline"><span><span class="status-dot" aria-hidden="true"></span>Sample comparison</span><span class="preview-file">resume.pdf</span></div>
-        <div class="preview-role-picker" id="sampleRolePicker" role="group" aria-label="Sample target role" hidden>
-          <button type="button" data-sample-role="fullStack" aria-pressed="true">Full-stack</button>
-          <button type="button" data-sample-role="backend" aria-pressed="false">Backend</button>
-        </div>
-        <p class="sr-only" id="sampleRoleStatus" role="status"></p>
-        <div class="preview-role"><p>Comparing your experience with</p><h2 id="preview-title"><span id="heroRoleVal">Full-Stack Engineer</span></h2></div>
-        <div class="preview-summary"><div><span class="preview-score" id="heroScoreVal">78%</span><p>Sample keyword match</p></div><div class="preview-summary-copy"><strong id="heroSummaryTitle">What matches. What to work on.</strong><p id="heroPreviewCopy">Review the role’s requirements before you tailor your resume.</p></div></div>
-        <div class="requirement-list"><div><span aria-hidden="true">✓</span><span id="heroSkillOne">React &amp; TypeScript</span><span class="requirement-status">In your resume</span></div><div><span aria-hidden="true">✓</span><span id="heroSkillTwo">API development</span><span class="requirement-status">In your resume</span></div><div class="requirement-gap"><span aria-hidden="true">＋</span><span id="heroGapVal">Kubernetes</span><span class="requirement-status">Worth reviewing</span></div></div>
+    </div>
+  </header>
 
+  <main id="main-content">
+    <section class="landing-hero" aria-labelledby="home-title">
+      <div class="landing-intro page-width">
+        <div class="landing-intro-copy">
+          <h1 id="home-title">Compare your resume to the job.</h1>
+          <p>See which skills your resume already covers and where you can add relevant experience before you apply.</p>
+          <div class="landing-actions">
+            <a class="ss-button" href="app.html">Open workspace</a>
+            <a class="landing-link" href="app.html?demo=1">Try with sample documents</a>
+          </div>
+        </div>
+
+        <section class="sample-report" id="preview-section" aria-labelledby="sample-title">
+          <header class="sample-report-header">
+            <h2 id="sample-title">Sample comparison</h2>
+            <span>resume.pdf</span>
+          </header>
+          <div class="sample-role">
+            <div>
+              <span>Target role</span>
+              <p id="sampleRoleName">Full-stack engineer</p>
+            </div>
+            <div class="sample-role-picker" id="sampleRolePicker" role="group" aria-label="Change sample role" hidden>
+              <button type="button" data-sample-role="fullStack" aria-pressed="true">Full-stack</button>
+              <button type="button" data-sample-role="backend" aria-pressed="false">Backend</button>
+            </div>
+          </div>
+          <div class="sample-coverage">
+            <div class="sample-coverage-label">
+              <p class="sample-score"><strong id="sampleScore">75%</strong> Skill coverage</p>
+              <p id="sampleScoreSummary">3 of 4 required skills found</p>
+            </div>
+            <div class="sample-meter" aria-hidden="true"><span id="sampleMeterFill"></span></div>
+          </div>
+          <table class="sample-requirements">
+            <caption class="sr-only">Skills from the sample job description</caption>
+            <thead><tr><th scope="col">Job requirement</th><th scope="col">On the resume</th></tr></thead>
+            <tbody id="sampleRequirements">
+              <tr><th scope="row">React</th><td>Found</td></tr>
+              <tr><th scope="row">TypeScript</th><td>Found</td></tr>
+              <tr><th scope="row">Node.js</th><td>Found</td></tr>
+              <tr class="sample-missing"><th scope="row">Kubernetes</th><td>Missing</td></tr>
+            </tbody>
+          </table>
+          <p class="sr-only" id="sampleRoleStatus" role="status"></p>
+        </section>
       </div>
     </section>
 
-    <section class="ss-workflow" id="setup" aria-labelledby="workflow-title"><div class="page-width workflow-layout"><div class="section-intro"><h2 id="workflow-title">From two documents<br>to a clearer next step.</h2><p>No prompt to write. Just your experience and the opportunity in front of you.</p></div><ol class="workflow-steps" data-landing-motion=""><li><span aria-hidden="true">1</span><div><h3>Add your resume</h3><p>Paste your experience or upload a PDF or image. Check the extracted text before comparing.</p></div></li><li><span aria-hidden="true">2</span><div><h3>Add the target role</h3><p>Paste the job description or import a supported job URL. Include qualifications and responsibilities.</p></div></li><li><span aria-hidden="true">3</span><div><h3>Review and take action</h3><p>Read the match estimate, review the gaps, and decide what to clarify, learn, or tailor.</p></div></li></ol></div></section>
-    <section class="ss-questions page-width" id="questions" aria-labelledby="questions-title"><div class="section-intro"><h2 id="questions-title">A little clarity<br>before you start.</h2></div><div class="question-list"><details><summary>Is this the score an employer will see?</summary><p>No. SkillSync provides an estimate against the job description you supply. Employers use different screening methods. The score is guidance for your application, not a hiring prediction.</p></details><details><summary>Can I try it without signing up?</summary><p>Yes. The sample workspace runs a local keyword comparison and labels its results as a demo. Sign in to use the AI comparison and save your scan history.</p></details><details><summary>What happens to my resume?</summary><p>The text-only demo compares documents in your browser. In signed-in mode, document text is sent to the analysis service, and a resume snippet and comparison are saved to your account history. Image extraction may use the server. Remove sensitive details you do not want to submit.</p></details></div></section>
+    <section class="landing-detail landing-workflow page-width" id="setup" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">How it works</h2>
+      <ol class="landing-steps">
+        <li>
+          <h3>Add your resume and a posting</h3>
+          <p>Paste your resume or upload a PDF, image, or text file. Then paste the job description or import its URL.</p>
+        </li>
+        <li>
+          <h3>Review the match</h3>
+          <p>See which skills are mentioned in both documents, which are missing, and how the score was calculated.</p>
+        </li>
+        <li>
+          <h3>Prepare and track the application</h3>
+          <p>Improve a resume bullet, practice interview questions, and track the role as you move through the hiring process.</p>
+        </li>
+      </ol>
+    </section>
 
+    <section class="landing-detail landing-guide page-width" id="read-the-report" aria-labelledby="report-guide-title">
+      <div class="landing-guide-copy">
+        <h2 id="report-guide-title">What to do with your report</h2>
+        <dl>
+          <div>
+            <dt>When a skill is found</dt>
+            <dd>Check whether your resume gives a concrete example of how you used it. A project or accomplishment can give a keyword context.</dd>
+          </div>
+          <div>
+            <dt>When a skill is missing</dt>
+            <dd>Add it if you have relevant experience. If it’s new to you, use the workspace to turn the gap into a study plan.</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="resume-example">
+        <figcaption>Example resume edit</figcaption>
+        <dl>
+          <div class="resume-example-requirement">
+            <dt>Job requirement</dt>
+            <dd>Build accessible interfaces with React.</dd>
+          </div>
+          <div>
+            <dt>Before</dt>
+            <dd>Worked on the frontend.</dd>
+          </div>
+          <div class="resume-example-after">
+            <dt>After</dt>
+            <dd>Built accessible React components for checkout and tested the flow with a keyboard.</dd>
+          </div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="landing-job-search page-width" aria-labelledby="job-search-title">
+      <div>
+        <h2 id="job-search-title">Find a job to compare</h2>
+        <p>Open a listing and send its job description straight to your comparison.</p>
+      </div>
+      <form class="landing-search-form" action="jobs.html" method="get" role="search">
+        <label for="heroSearchInput">Role, skill, company, or location</label>
+        <div class="landing-search-controls">
+          <input id="heroSearchInput" type="search" name="q" placeholder="e.g. React or Manila">
+          <button class="ss-button" type="submit">Search jobs</button>
+        </div>
+        <label class="landing-remote"><input type="checkbox" name="remote" value="1"> Remote only</label>
+      </form>
+    </section>
+
+    <section class="landing-detail landing-questions page-width" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Common questions</h2>
+      <div class="question-list">
+        <details><summary>Do I need an account?</summary><p>You can try a comparison without signing in. Sign in to save your comparison history and sync documents.</p></details>
+        <details><summary>What does the match score measure?</summary><p>The demo counts recognized job skills that appear in your resume. When you sign in, the comparison can also assess how your experience relates to the role. The report shows how the score was calculated.</p></details>
+        <details><summary>Which files can I upload?</summary><p>You can upload a PDF, an image, a plain-text file, or a Markdown file. You can also paste your resume directly into the workspace.</p></details>
+        <details><summary>What can I save in the workspace?</summary><p>Save resume versions and supporting documents in Documents. Track roles, their status, and your notes in Applications.</p></details>
+      </div>
+    </section>
   </main>
-  <footer class="marketing-footer page-width"><a class="wordmark" href="index.html">SkillSync</a><p>Built for a more thoughtful job search.</p><a href="#questions">How your data is used</a><span>© 2026 SkillSync</span></footer>
 
-</body></html>
+  <footer class="marketing-footer page-width"><a class="wordmark" href="index.html">SkillSync</a><span>© 2026 SkillSync</span></footer>
+</body>
+</html>

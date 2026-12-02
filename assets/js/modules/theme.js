@@ -5,8 +5,7 @@
 
 export function initTheme() {
   const storedTheme = localStorage.getItem('skillsync_theme');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initialTheme = storedTheme ? storedTheme : (prefersDark ? 'dark' : 'light');
+  const initialTheme = storedTheme ? storedTheme : 'dark';
 
   applyTheme(initialTheme);
 

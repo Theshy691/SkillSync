@@ -101,8 +101,7 @@ function checkCdn() {
 function initTheme() {
   if (window.SkillSyncInterface) { window.SkillSyncInterface.init(); return; }
   const storedTheme = localStorage.getItem('skillsync_theme');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initialTheme = storedTheme ? storedTheme : (prefersDark ? 'dark' : 'light');
+  const initialTheme = storedTheme ? storedTheme : 'dark';
 
   applyTheme(initialTheme);
 
@@ -757,7 +756,7 @@ function initAuthForm() {
         authSwitchBtn.textContent = 'Sign in';
       } else {
         authTitle.textContent = 'Welcome to SkillSync';
-        authSubtitle.textContent = 'Sign in to access your saved resume evaluations and scan history';
+        authSubtitle.textContent = 'Sign in to see your saved comparisons and documents.';
         authSubmitText.textContent = 'Sign In';
         authSwitchPrompt.textContent = "Don't have an account?";
         authSwitchBtn.textContent = 'Create one now';
@@ -1900,33 +1899,14 @@ function initAnalyzer() {
 
 function renderResults(result) {
   const resultsContainer = document.getElementById('results-container');
-  const scoreBadge = document.getElementById('scoreBadge');
   const scoreNumber = document.getElementById('scoreNumber');
   const scoreFeedback = document.getElementById('scoreFeedback');
   const skillsContainer = document.getElementById('skillsBadgesContainer');
 
   if (!resultsContainer) return;
-
-  const colors = getScoreColorClasses(result.match_score);
-
-  if (scoreBadge) {
-    scoreBadge.className = `score-radial-container w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl flex flex-col items-center justify-center font-black text-xl sm:text-2xl shadow-lg relative ${colors.badge}`;
-  }
-  if (scoreNumber) {
-    scoreNumber.textContent = `${result.match_score}%`;
-  }
-
-  // Sync SVG radial progress ring if present
-  const scoreRadialCircle = document.getElementById('scoreRadialCircle');
-  if (scoreRadialCircle && typeof SkillSyncOdometer !== 'undefined') {
-    const radialMetrics = SkillSyncOdometer.calculateRadialMetrics(result.match_score, 38);
-    scoreRadialCircle.style.strokeDasharray = `${radialMetrics.circumference}`;
-    scoreRadialCircle.style.strokeDashoffset = `${radialMetrics.offset}`;
-    scoreRadialCircle.style.stroke = radialMetrics.color;
-  }
-
+  if (scoreNumber) scoreNumber.textContent = `${result.match_score}%`;
   if (scoreFeedback) {
-    scoreFeedback.textContent = `${colors.label} • Evaluation against requirements`;
+    scoreFeedback.textContent = getScoreColorClasses(result.match_score).label;
   }
 
   const demo = result.is_demo === true || result.source === 'demo';
@@ -1934,7 +1914,7 @@ function renderResults(result) {
   const keyword = demo || fallback;
   const unassessed = result.skill_count === 0 || (demo && result.demo_skill_count === 0);
   const source = document.getElementById('scoreSource');
-  if (source) source.textContent = demo ? 'Demo · keyword comparison' : fallback ? 'Keyword fallback' : 'AI estimate';
+  if (source) source.textContent = demo ? 'Demo keyword comparison' : fallback ? 'Keyword comparison' : 'AI estimate';
   const method = document.getElementById('scoreMethod');
   if (method?.parentElement?.classList.contains('report-explanation')) method.parentElement.open = unassessed;
   document.getElementById('generateRoadmapBtn')?.classList.toggle('hidden', unassessed || !result.missing_skills?.length);
@@ -1943,11 +1923,19 @@ function renderResults(result) {
     : keyword
       ? (demo ? 'This demo runs in your browser. ' : 'The AI service was unavailable, so a keyword comparison was used. ') + 'The score measures recognized technology names shared by these documents. Experience quality and hiring outcomes are not assessed.'
       : 'This comparison is an AI estimate, not an employer ATS result or a hiring prediction. Review each suggestion against your actual experience.';
+  const matched = Array.isArray(result.matched_skills) ? result.matched_skills : [];
+  const skillCount = result.skill_count ?? result.demo_skill_count;
   if (unassessed && scoreNumber) scoreNumber.textContent = 'N/A';
-  if (keyword && scoreFeedback) scoreFeedback.textContent = unassessed ? 'Not enough recognized skills to compare' : `${result.match_score}% of recognized job skills appear in your resume`;
+  if (keyword && scoreFeedback) {
+    if (unassessed) scoreFeedback.textContent = 'No recognized skills in the job description';
+    else if (Number.isInteger(skillCount) && Array.isArray(result.matched_skills)) {
+      scoreFeedback.textContent = `${matched.length} of ${skillCount} recognized job skills found in your resume`;
+    } else {
+      scoreFeedback.textContent = 'Based on the skills found in both documents';
+    }
+  }
   const matchedSection = document.getElementById('matchedSkillsSection');
   const matchedList = document.getElementById('matchedSkillsList');
-  const matched = Array.isArray(result.matched_skills) ? result.matched_skills : [];
   if (matchedSection) matchedSection.classList.toggle('hidden', matched.length === 0);
   if (matchedList) {
     matchedList.replaceChildren();
@@ -1991,7 +1979,7 @@ function renderResults(result) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.className = 'group inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition' +
-          ' bg-[var(--paper-2)] hover:bg-slate-200 bg-[var(--paper-2)] dark:hover:bg-slate-700 text-[var(--ink-2)] dark:text-slate-200 border border-slate-300/60 dark:border-slate-700';
+          ' bg-[var(--paper-2)] hover:bg-[var(--paper-3)] text-[var(--ink)] border border-[var(--border-2)] hover:border-[var(--ink)]';
         a.innerHTML = `
           <span>${escapeHtml(skill)}</span>
           <svg class="w-3 h-3 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2782,7 +2770,7 @@ function recomputeAndRenderJobCards() {
 
   paginatedJobs.forEach(job => {
     const card = document.createElement('div');
-    card.className = 'results-dock p-5 sm:p-6 flex flex-col justify-between transition duration-150 hover:translate-y-[-2px] hover:border-emerald-500/30';
+    card.className = 'results-dock p-5 sm:p-6 flex flex-col justify-between transition duration-150 hover:border-[var(--ink)]';
     card.setAttribute('data-job-id', job.id);
 
     const companyInitial = job.company_name ? job.company_name.charAt(0).toUpperCase() : 'T';
@@ -2849,7 +2837,7 @@ function recomputeAndRenderJobCards() {
         <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg border" style="background: rgba(16, 185, 129, 0.08); color: var(--sage); border-color: rgba(16, 185, 129, 0.2);">${escapeHtml(job.salary || 'Competitive')}</span>
         
         <div class="flex items-center space-x-2 w-full sm:w-auto">
-          <button type="button" class="btn-track-job flex-1 sm:flex-initial text-center justify-center px-3 py-1.5 text-xs font-semibold rounded-xl transition inline-flex items-center space-x-1 hover:bg-slate-500/10 cursor-pointer" style="background: var(--paper-2); color: var(--sky); border: 1px solid var(--ws-border, var(--border));">
+          <button type="button" class="btn-track-job flex-1 sm:flex-initial text-center justify-center px-3 py-1.5 text-xs font-semibold rounded-xl transition inline-flex items-center space-x-1 hover:bg-white/10 cursor-pointer" style="background: var(--paper-2); color: var(--sky); border: 1px solid var(--ws-border, var(--border));">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>Track</span>
           </button>
@@ -2857,7 +2845,7 @@ function recomputeAndRenderJobCards() {
             <span>Apply</span>
             <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
-          <button type="button" class="btn-load-job flex-1 sm:flex-initial justify-center px-3.5 py-1.5 text-xs font-bold text-white btn-action-primary inline-flex items-center space-x-1.5 cursor-pointer">
+          <button type="button" class="btn-load-job flex-1 sm:flex-initial justify-center px-3.5 py-1.5 text-xs font-bold btn-action-primary inline-flex items-center space-x-1.5 cursor-pointer">
             <span>Analyze in Workspace</span>
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
@@ -3537,11 +3525,11 @@ function renderTailorBullets(bullets) {
       </div>
       <p class="text-xs leading-relaxed font-sans" style="color: var(--ink);">${escapeHtml(b.bullet)}</p>
       <div class="pt-2 border-t flex items-center justify-end space-x-2" style="border-color: var(--border);">
-        <button type="button" class="btn-copy-bullet px-2.5 py-1 text-[11px] font-semibold rounded-lg transition hover:bg-slate-500/10 inline-flex items-center space-x-1" style="color: var(--ink-2); border: 1px solid var(--border);">
+        <button type="button" class="btn-copy-bullet px-2.5 py-1 text-[11px] font-semibold rounded-lg transition hover:bg-white/10 inline-flex items-center space-x-1" style="color: var(--ink-2); border: 1px solid var(--border);">
           <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
           <span>Copy</span>
         </button>
-        <button type="button" class="btn-insert-bullet px-2.5 py-1 text-[11px] font-bold rounded-lg transition text-white btn-action-primary inline-flex items-center space-x-1">
+        <button type="button" class="btn-insert-bullet px-2.5 py-1 text-[11px] font-bold rounded-lg transition btn-action-primary inline-flex items-center space-x-1">
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
           <span>Insert</span>
         </button>
@@ -4055,11 +4043,11 @@ function renderInterviewQuestions(questions, options = {}) {
       </div>
 
       <div class="pt-2 border-t flex items-center justify-between" style="border-color: var(--border);">
-        <button type="button" class="btn-practice-toggle px-2.5 py-1 text-[11px] font-semibold rounded-lg transition hover:bg-slate-500/10 inline-flex items-center space-x-1" style="color: var(--amber); border: 1px solid var(--border);">
+        <button type="button" class="btn-practice-toggle px-2.5 py-1 text-[11px] font-semibold rounded-lg transition hover:bg-white/10 inline-flex items-center space-x-1" style="color: var(--amber); border: 1px solid var(--border);">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
           <span class="btn-toggle-label">${isFirstOpen ? 'Hide Practice Drawer' : 'Practice Answer'}</span>
         </button>
-        <button type="button" class="btn-copy-single-q px-2.5 py-1 text-[11px] font-semibold rounded-lg transition hover:bg-slate-500/10 inline-flex items-center space-x-1" style="color: var(--ink-2); border: 1px solid var(--border);">
+        <button type="button" class="btn-copy-single-q px-2.5 py-1 text-[11px] font-semibold rounded-lg transition hover:bg-white/10 inline-flex items-center space-x-1" style="color: var(--ink-2); border: 1px solid var(--border);">
           <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
           <span>Copy</span>
         </button>
@@ -4084,7 +4072,7 @@ function renderInterviewQuestions(questions, options = {}) {
 
         <div class="flex items-center justify-between">
           <span class="text-[10px] opacity-70" style="color: var(--ink-4);">Instant AI coaching evaluation & STAR Better Answer</span>
-          <button type="button" class="btn-eval-answer px-3 py-1 text-xs font-bold btn-action-primary text-white rounded-lg inline-flex items-center space-x-1">
+          <button type="button" class="btn-eval-answer px-3 py-1 text-xs font-bold btn-action-primary rounded-lg inline-flex items-center space-x-1">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Evaluate Response</span>
           </button>
@@ -4161,7 +4149,7 @@ function renderInterviewQuestions(questions, options = {}) {
                   <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
                   <span class="text-xs font-bold" style="color: var(--ink);">AI Coach's Better Answer (STAR Exemplar)</span>
                 </div>
-                <button type="button" class="btn-copy-better-answer text-[10px] font-semibold px-2 py-0.5 rounded transition hover:bg-slate-500/10" style="color: var(--ink-2); border: 1px solid var(--border);">
+                <button type="button" class="btn-copy-better-answer text-[10px] font-semibold px-2 py-0.5 rounded transition hover:bg-white/10" style="color: var(--ink-2); border: 1px solid var(--border);">
                   Copy Model Answer
                 </button>
               </div>
@@ -5233,7 +5221,7 @@ function renderPipeline() {
           </select>
 
           <div class="flex items-center space-x-1">
-            <button type="button" class="btn-pipe-load p-1 rounded-lg hover:bg-slate-500/10 transition" title="Compare resume" aria-label="Compare resume for ${escapeHtml(j.title)}" style="color: var(--ink-2);">
+            <button type="button" class="btn-pipe-load p-1 rounded-lg hover:bg-white/10 transition" title="Compare resume" aria-label="Compare resume for ${escapeHtml(j.title)}" style="color: var(--ink-2);">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
             <button type="button" class="btn-pipe-delete p-1 rounded-lg hover:bg-rose-500/10 text-rose-500 transition" title="Delete application" aria-label="Delete application for ${escapeHtml(j.title)}">
@@ -6031,7 +6019,7 @@ function compileSpeedrunKit(targetJobInfo) {
           <p class="text-xs leading-relaxed" style="color: var(--ink);"><span class="font-bold text-amber-500 font-mono">XYZ #${idx + 1}:</span> ${escapeHtml(text)}</p>
           ${impact ? `<span class="inline-flex items-center gap-1 text-[10px] font-mono px-1.5 py-0.5 rounded font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20"><svg class="w-2.5 h-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>${escapeHtml(impact)}</span>` : ''}
         </div>
-        <button type="button" class="speedrun-copy-single-bullet px-2 py-0.5 text-[10px] rounded hover:bg-slate-500/10 font-mono transition shrink-0 cursor-pointer" data-bullet="${escapeHtml(text)}" style="border: 1px solid var(--border); color: var(--ink-2);">Copy</button>
+        <button type="button" class="speedrun-copy-single-bullet px-2 py-0.5 text-[10px] rounded hover:bg-white/10 font-mono transition shrink-0 cursor-pointer" data-bullet="${escapeHtml(text)}" style="border: 1px solid var(--border); color: var(--ink-2);">Copy</button>
       </div>
       `;
     }).join('');
@@ -6985,10 +6973,20 @@ function initApp() {
         const jobTextarea = document.getElementById('jobText');
         if (jobTextarea) {
           const cleanDesc = cleanJobDescription(jobData.description || '');
-          replaceWorkspaceText('jobText', `Role: ${jobData.title || ''} at ${jobData.company || ''}\nLocation: ${jobData.location || ''}\nSalary: ${jobData.salary || ''}\n\nDescription:\n${cleanDesc}`);
+          const role = [jobData.title, jobData.company].filter(Boolean).join(' at ');
+          const details = [
+            role && `Role: ${role}`,
+            jobData.location && `Location: ${jobData.location}`,
+            jobData.salary && jobData.salary !== 'Competitive' && `Salary: ${jobData.salary}`
+          ].filter(Boolean).join('\n');
+          replaceWorkspaceText('jobText', [details, cleanDesc].filter(Boolean).join('\n\n'));
           const jobCounter = document.getElementById('jobCount') || document.getElementById('jobCharCount');
           if (jobCounter) jobCounter.textContent = `${jobTextarea.value.length.toLocaleString()} chars`;
-          showToast(`Loaded ${jobData.title || 'target job'} into ATS workspace.`, 'success', 3500);
+          const authSubtitle = document.getElementById('authSubtitle');
+          const demoButton = document.getElementById('quickDemoBtn');
+          if (authSubtitle) authSubtitle.textContent = 'Job description loaded. Sign in to compare and save your work.';
+          if (demoButton) demoButton.textContent = 'Compare without an account';
+          showToast(`Loaded ${jobData.title || 'target job'} into the workspace.`, 'success', 3500);
         }
         if (jobData.speedrun) {
           speedrunHandled = true;
@@ -7020,10 +7018,10 @@ function initApp() {
             const hasResume = resumeEl.value.trim().length > 30;
             const hasJob = jobEl.value.trim().length > 30;
             if (hasResume && hasJob && typeof analyzeBtn.click === 'function') {
-              showToast('Auto-initiating AI match scan...', 'info', 2500);
+              showToast('Comparing your resume with the imported role…', 'info', 2500);
               analyzeBtn.click();
             } else if (!hasResume) {
-              showToast('Target role loaded! Paste or upload your resume to run the match scan.', 'info', 4000);
+              showToast('Job description loaded. Add your resume to compare.', 'info', 4000);
             }
           }
         }, 450);
@@ -7047,7 +7045,7 @@ function initApp() {
       const scrapeBtn = document.getElementById('scrapeBtn');
       if (jobUrlInput) {
         jobUrlInput.value = importUrl;
-        showToast('Importing job from URL into ATS workspace...', 'info', 2500);
+        showToast('Importing job from URL into the workspace...', 'info', 2500);
         if (scrapeBtn && typeof scrapeBtn.click === 'function') {
           setTimeout(() => scrapeBtn.click(), 300);
         }

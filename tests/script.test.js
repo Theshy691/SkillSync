@@ -469,7 +469,8 @@ describe('SkillSync Frontend Test Suite', () => {
       const feedback = document.getElementById('scoreFeedback');
       const skillsContainer = document.getElementById('skillsBadgesContainer');
 
-      expect(feedback.textContent).toContain('92% of recognized job skills appear in your resume');
+      expect(document.getElementById('scoreNumber').textContent).toBe('92%');
+      expect(feedback.textContent).toBe('Based on the skills found in both documents');
       expect(skillsContainer.textContent).not.toContain('🎉');
       expect(skillsContainer.textContent).toContain('No missing skills were identified by this comparison');
     });

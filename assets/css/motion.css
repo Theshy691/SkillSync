@@ -53,14 +53,14 @@
    ========================================================================= */
 
 .modal-spring-backdrop {
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  background-color: rgba(15, 23, 42, 0.58) !important;
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  background-color: rgba(0, 0, 0, 0.82) !important;
   transition: opacity var(--motion-normal) ease;
 }
 
 [data-theme="light"] .modal-spring-backdrop {
-  background-color: rgba(15, 23, 42, 0.32) !important;
+  background-color: rgba(0, 0, 0, 0.45) !important;
 }
 
 .modal-spring-card {
@@ -128,7 +128,7 @@
   padding-top: 12vh;
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
-  background-color: rgba(10, 15, 29, 0.65);
+  background-color: rgba(0, 0, 0, 0.84);
   animation: fadeIn 0.16s ease forwards;
 }
 
