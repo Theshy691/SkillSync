@@ -10,6 +10,7 @@ secure_php_errors.log
 # Temporary / Cache Files
 storage/
 cache/
+backend/cache/
 
 # Node & Dependencies
 node_modules/

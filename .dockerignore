@@ -1,9 +1,15 @@
 node_modules
 .git
 .github
+.agents
+.impeccable
+.playwright-cli
+output
+tests
+.DS_Store
 .env
 .env.*
 !.env.example
 *.log
+backend/cache
 storage/ratelimit
-
