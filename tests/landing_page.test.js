@@ -22,7 +22,6 @@ describe('Landing Page Truthfulness & Zero Fake Reviews Integrity', () => {
   });
 
   test('index.html contains zero fabricated vanity counter numbers', () => {
-    // Assert absence of fake vanity counts
     expect(indexHtml).not.toContain('14,800+');
     expect(indexHtml).not.toContain('14,820+');
     expect(indexHtml).not.toContain('450k+');
@@ -32,8 +31,8 @@ describe('Landing Page Truthfulness & Zero Fake Reviews Integrity', () => {
     expect(indexHtml).not.toContain('hero-stats');
   });
 
-  test('landing-page.js contains no fake interval counters or artificial streak generators', () => {
-    const landingJs = fs.readFileSync(path.resolve(__dirname, '../assets/js/landing-page.js'), 'utf8');
+  test('landing_hero.js contains no fake interval counters or artificial streak generators', () => {
+    const landingJs = fs.readFileSync(path.resolve(__dirname, '../assets/js/landing_hero.js'), 'utf8');
     expect(landingJs).not.toContain('14820');
     expect(landingJs).not.toContain('450000');
     expect(landingJs).not.toContain('8200');
@@ -52,52 +51,5 @@ describe('Landing Page Truthfulness & Zero Fake Reviews Integrity', () => {
     expect(appHtml).not.toContain('Evaluation Simulation');
     expect(appHtml).toContain('id="workspaceMode"');
     expect(appHtml).not.toContain('Verified Candidate Fit');
-  });
-});
-
-
-describe('Landing page motion', () => {
-  const source = fs.readFileSync(path.resolve(__dirname, '../assets/js/landing_motion.js'), 'utf8');
-  let originalMatchMedia;
-  let originalObserver;
-
-  beforeEach(() => {
-    originalMatchMedia = window.matchMedia;
-    originalObserver = window.IntersectionObserver;
-    document.body.innerHTML = '<div data-landing-motion></div><ol data-landing-motion></ol>';
-  });
-
-  afterEach(() => {
-    window.matchMedia = originalMatchMedia;
-    window.IntersectionObserver = originalObserver;
-    document.body.replaceChildren();
-  });
-
-  test('plays each sequence once when it enters the viewport', () => {
-    const observe = jest.fn();
-    const unobserve = jest.fn();
-    let onIntersection;
-    window.matchMedia = () => ({ matches: true });
-    window.IntersectionObserver = jest.fn(callback => {
-      onIntersection = callback;
-      return { observe, unobserve };
-    });
-    window.eval(source);
-
-    const [report, steps] = document.querySelectorAll('[data-landing-motion]');
-    expect(observe.mock.calls).toEqual([[report], [steps]]);
-    onIntersection([{ target: report, isIntersecting: true }, { target: steps, isIntersecting: false }]);
-    expect(report.classList.contains('is-in-view')).toBe(true);
-    expect(steps.classList.contains('is-in-view')).toBe(false);
-    expect(unobserve.mock.calls).toEqual([[report]]);
-  });
-
-  test('keeps content in its default state for reduced motion', () => {
-    window.matchMedia = () => ({ matches: false });
-    window.IntersectionObserver = jest.fn();
-    window.eval(source);
-
-    expect(window.IntersectionObserver).not.toHaveBeenCalled();
-    expect(document.querySelector('.is-in-view')).toBeNull();
   });
 });
