@@ -17,11 +17,11 @@ Use muted sage for matches, amber for gaps, rose for errors, and steel blue wher
 
 Use `DM Sans` for editorial display headings and interface text. Reserve `DM Mono` for filenames and keyboard shortcuts. Headings use tight geometric tracking; functional form inputs stay at 14px on desktop and 16px on touch-sized layouts to prevent zoom-on-focus.
 
-The homepage leads with an interactive sample comparison that shows skill coverage for two example roles. A worked resume edit shows how to act on the report. The report enters once, and the rows and coverage bar update when the reader switches roles. The sample works with reduced motion and shows its default role without JavaScript. The job search form passes the query and remote filter to the explorer.
+The homepage leads with an interactive sample comparison that shows skill coverage for two example roles. A worked resume edit shows how to act on the report. The hero appears in one short sequence. The role selector, score bar, and skill rows move when the reader switches roles. The sample works with reduced motion and shows its default role without JavaScript. The job search form passes the query and remote filter to the explorer.
 
 The workspace (`app.html`) places the resume and target role side by side on desktop and stacks them on mobile, keeping a single primary comparison action, field-specific errors, preserved drafts, and an undo action for replacements.
 
-The workspace has three views: Compare, Documents, and Applications. Job discovery lives on `jobs.html` and supports direct search handoff (`?q=...&remote=1`). The explorer uses simple listing rows and labels example roles when the feed is unavailable.
+The workspace has three views: Compare, Documents, and Applications. Keep transitions short when changing views, showing a comparison, or opening a dialog. Job discovery lives on `jobs.html` and supports direct search handoff (`?q=...&remote=1`). The explorer uses simple listing rows and labels example roles when the feed is unavailable.
 
 ## Scores and states
 
