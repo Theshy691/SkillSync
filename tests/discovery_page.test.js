@@ -226,6 +226,27 @@ describe('Public Job Explorer Page Test Suite', () => {
       expect(upworkLink.href).toContain('upwork.com/nx/search/jobs');
     });
 
+    test('focuses the job details trigger and leaves scroll locking to the shared dialog', () => {
+      applyFilters();
+      const trigger = document.querySelector('.btn-quick-view');
+      const originalInterface = window.SkillSyncInterface;
+      window.SkillSyncInterface = {};
+      document.body.style.overflow = 'auto';
+
+      try {
+        trigger.click();
+        expect(document.activeElement).toBe(trigger);
+        expect(document.getElementById('jobDetailModal').style.display).toBe('flex');
+        expect(document.body.style.overflow).toBe('auto');
+
+        closeJobModal();
+        expect(document.body.style.overflow).toBe('auto');
+      } finally {
+        window.SkillSyncInterface = originalInterface;
+        document.body.style.overflow = '';
+      }
+    });
+
     test('closeJobModal hides modal display', () => {
       openJobModal(listings[0]);
       closeJobModal();
