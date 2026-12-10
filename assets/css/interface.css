@@ -298,22 +298,42 @@ button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 .workspace-app .kanban-lane { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
 [data-theme="dark"] .workspace-app .workspace-mode-label { background: var(--paper-2); border: 1px solid var(--border-2); color: var(--ink-2); }
 
-/* Keep motion tied to button presses and dialog opening. */
-@media (prefers-reduced-motion: no-preference) {
+/* Motion follows changes initiated by the reader. */
+@media screen and (prefers-reduced-motion: no-preference) {
   .skillsync-site :is(.ss-button,.quiet-button,.btn-command-primary,.btn-action-primary,.btn-card,.theme-control,.menu-control) {
     transition: transform 120ms ease;
   }
+
   .skillsync-site :is(.ss-button,.quiet-button,.btn-command-primary,.btn-action-primary,.btn-card,.theme-control,.menu-control):not(:disabled):not([aria-disabled="true"]):active {
     transform: scale(.98);
   }
-  .skillsync-site :is(.workspace-modal-card,.discovery-modal-box) {
-    animation: ss-dialog-open 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  @keyframes ss-dialog-open {
-    from { opacity: .6; transform: translateY(6px) scale(.99); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+
+  .site-primary-nav.is-open,
+  .workspace-app :is(#ats-view,#vault-view,#pipeline-view):not(.hidden) {
+    animation: content-enter 200ms var(--ease-out);
   }
 
+  .workspace-app #results-container:not(.hidden) {
+    animation: content-enter 280ms var(--ease-out);
+  }
+
+  .workspace-segment-tab::after {
+    transition: transform 230ms var(--ease-out);
+  }
+
+  .skillsync-site :is(.workspace-modal-card,.discovery-modal-box) {
+    animation: ss-dialog-open 240ms var(--ease-out);
+  }
+
+  @keyframes content-enter {
+    from { opacity: .73; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ss-dialog-open {
+    from { opacity: .65; transform: translateY(8px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 }
 @media (max-width: 900px) { .comparison-fields { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 640px) {
