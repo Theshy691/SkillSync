@@ -367,7 +367,10 @@
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-job-id');
         const job = rawJobs.find(j => String(j.id) === String(id));
-        if (job) openJobModal(job);
+        if (!job) return;
+        // Safari does not consistently focus a button when it is clicked.
+        btn.focus({ preventScroll: true });
+        openJobModal(job);
       });
     });
 
@@ -447,17 +450,13 @@
     }
 
     modal.style.display = 'flex';
-    if (typeof document !== 'undefined' && document.body) {
-      document.body.style.overflow = 'hidden';
-    }
+    if (!window.SkillSyncInterface) document.body.style.overflow = 'hidden';
   }
 
   function closeJobModal() {
     const modal = document.getElementById('jobDetailModal');
     if (modal) modal.style.display = 'none';
-    if (typeof document !== 'undefined' && document.body) {
-      document.body.style.overflow = '';
-    }
+    if (!window.SkillSyncInterface) document.body.style.overflow = '';
     activeJobModalData = null;
   }
 
