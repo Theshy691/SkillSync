@@ -74,6 +74,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 .question-list p { color: var(--ink-3); font-size: 14px; padding: 0 12px 18px 0; }
 .marketing-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; border-top: 1px solid var(--border); padding-block: 24px; font-size: 13px; color: var(--ink-3); }
 .marketing-footer .wordmark { color: var(--ink); font-size: 16px; }
+.marketing-footer .brand-symbol { width: 22px; height: 22px; }
 .marketing-footer > span:last-child { margin-left: auto; }
 @media (max-width: 800px) { .page-width { width: calc(100% - 40px); } }
 /* Workspace keeps the existing tools, with calmer surfaces and readable forms. */
