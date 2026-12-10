@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="9" fill="#181818"/>
-  <text x="20" y="28" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="25" fill="#f4f4f4">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #f4f4f4; }
+    }
+  </style>
+  <path fill="#181818" d="M5 4h10l4 4H7v5l-4 4V6a2 2 0 0 1 2-2Z"/>
+  <path fill="#181818" d="M19 20H9l-4-4h12v-5l4-4v11a2 2 0 0 1-2 2Z"/>
 </svg>
