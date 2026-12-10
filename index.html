@@ -7,19 +7,19 @@
   <meta name="description" content="Compare your resume with a job description and see which skills are covered and which need a closer look.">
   <title>SkillSync | Compare your resume with a job</title>
   <script src="assets/js/modules/interface.js?v=6.4.0"></script>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6.4.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6.6.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/interface.css?v=6.4.0">
-  <link rel="stylesheet" href="assets/css/landing_hero.css?v=6.4.0">
+  <link rel="stylesheet" href="assets/css/interface.css?v=6.6.0">
+  <link rel="stylesheet" href="assets/css/landing_hero.css?v=6.5.0">
   <script src="assets/js/landing_hero.js?v=6.3.0" defer></script>
 </head>
 <body class="skillsync-site marketing-site">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="siteNav">
     <div class="site-header-inner page-width">
-      <a class="wordmark" href="index.html" aria-label="SkillSync home"><span class="brand-symbol" aria-hidden="true">S</span>SkillSync</a>
+      <a class="wordmark" href="index.html" aria-label="SkillSync home"><span class="brand-symbol" aria-hidden="true"></span>SkillSync</a>
       <nav class="site-primary-nav" id="marketingLinks" aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="app.html">Workspace</a>
@@ -44,40 +44,42 @@
           </div>
         </div>
 
-        <section class="sample-report" id="preview-section" aria-labelledby="sample-title">
-          <header class="sample-report-header">
-            <h2 id="sample-title">Sample comparison</h2>
-            <span>resume.pdf</span>
-          </header>
-          <div class="sample-role">
-            <div>
-              <span>Target role</span>
-              <p id="sampleRoleName">Full-stack engineer</p>
+        <div class="sample-stage">
+          <section class="sample-report" id="preview-section" aria-labelledby="sample-title">
+            <header class="sample-report-header">
+              <h2 id="sample-title">Sample comparison</h2>
+              <span>resume.pdf</span>
+            </header>
+            <div class="sample-role">
+              <div>
+                <span>Target role</span>
+                <p id="sampleRoleName">Full-stack engineer</p>
+              </div>
+              <div class="sample-role-picker" id="sampleRolePicker" role="group" aria-label="Change sample role" hidden>
+                <button type="button" data-sample-role="fullStack" aria-pressed="true">Full-stack</button>
+                <button type="button" data-sample-role="backend" aria-pressed="false">Backend</button>
+              </div>
             </div>
-            <div class="sample-role-picker" id="sampleRolePicker" role="group" aria-label="Change sample role" hidden>
-              <button type="button" data-sample-role="fullStack" aria-pressed="true">Full-stack</button>
-              <button type="button" data-sample-role="backend" aria-pressed="false">Backend</button>
+            <div class="sample-coverage">
+              <div class="sample-coverage-label">
+                <p class="sample-score"><strong id="sampleScore">75%</strong> Skill coverage</p>
+                <p id="sampleScoreSummary">3 of 4 required skills found</p>
+              </div>
+              <div class="sample-meter" aria-hidden="true"><span id="sampleMeterFill"></span></div>
             </div>
-          </div>
-          <div class="sample-coverage">
-            <div class="sample-coverage-label">
-              <p class="sample-score"><strong id="sampleScore">75%</strong> Skill coverage</p>
-              <p id="sampleScoreSummary">3 of 4 required skills found</p>
-            </div>
-            <div class="sample-meter" aria-hidden="true"><span id="sampleMeterFill"></span></div>
-          </div>
-          <table class="sample-requirements">
-            <caption class="sr-only">Skills from the sample job description</caption>
-            <thead><tr><th scope="col">Job requirement</th><th scope="col">On the resume</th></tr></thead>
-            <tbody id="sampleRequirements">
-              <tr><th scope="row">React</th><td>Found</td></tr>
-              <tr><th scope="row">TypeScript</th><td>Found</td></tr>
-              <tr><th scope="row">Node.js</th><td>Found</td></tr>
-              <tr class="sample-missing"><th scope="row">Kubernetes</th><td>Missing</td></tr>
-            </tbody>
-          </table>
-          <p class="sr-only" id="sampleRoleStatus" role="status"></p>
-        </section>
+            <table class="sample-requirements">
+              <caption class="sr-only">Skills from the sample job description</caption>
+              <thead><tr><th scope="col">Job requirement</th><th scope="col">On the resume</th></tr></thead>
+              <tbody id="sampleRequirements">
+                <tr><th scope="row">React</th><td>Found</td></tr>
+                <tr><th scope="row">TypeScript</th><td>Found</td></tr>
+                <tr><th scope="row">Node.js</th><td>Found</td></tr>
+                <tr class="sample-missing"><th scope="row">Kubernetes</th><td>Missing</td></tr>
+              </tbody>
+            </table>
+            <p class="sr-only" id="sampleRoleStatus" role="status"></p>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -158,6 +160,6 @@
     </section>
   </main>
 
-  <footer class="marketing-footer page-width"><a class="wordmark" href="index.html">SkillSync</a><span>© 2026 SkillSync</span></footer>
+  <footer class="marketing-footer page-width"><a class="wordmark" href="index.html"><span class="brand-symbol" aria-hidden="true"></span>SkillSync</a><span>© 2026 SkillSync</span></footer>
 </body>
 </html>
