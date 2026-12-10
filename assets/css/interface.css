@@ -128,12 +128,11 @@ button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 /* Shared application header. All three pages use the same markup and geometry. */
 .site-header { position: sticky; top: 0; z-index: 40; width: 100%; background: var(--paper); border-bottom: 1px solid var(--border); }
 .site-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 28px; }
-.site-header .wordmark { color: var(--ink); text-decoration: none; font-style: normal; font-size: 20px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
-.site-header .brand-symbol { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-2); background: var(--ink); color: var(--paper); font-style: normal; font-size: 14px; font-weight: 800; letter-spacing: 0; }
+.site-header .wordmark { color: var(--ink); text-decoration: none; }
 .site-primary-nav { display: flex; align-items: center; justify-content: center; gap: 6px; margin-right: auto; }
 .site-primary-nav a { color: var(--ink-3); font-size: 13px; font-weight: 500; text-decoration: none; padding: 10px 14px; border-radius: 6px; min-height: 44px; white-space: nowrap; border: 1px solid transparent; }
 .site-primary-nav a:hover { color: var(--ink); background: var(--paper-2); }
-.site-primary-nav a[aria-current="page"] { color: var(--link); font-weight: 700; }
+.site-primary-nav a[aria-current="page"] { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
 .site-header-actions { display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; gap: 8px; }
 .site-header-actions .menu-control { display: none; }
 .site-header-actions :is(.theme-control,#cmdPaletteTriggerBtn,#soundFxToggle) { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink-2); box-shadow: none; display: inline-flex; align-items: center; justify-content: center; gap: 0; }
