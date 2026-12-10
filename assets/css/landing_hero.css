@@ -1,5 +1,5 @@
 .landing-hero {
-  background: var(--paper-2);
+  background: var(--paper);
   border-bottom: 1px solid var(--border);
 }
 
@@ -8,7 +8,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
   align-items: center;
   gap: clamp(32px, 6vw, 94px);
-  padding-block: clamp(48px, 6.8vw, 100px);
+  padding-block: clamp(48px, 7.4vw, 108px);
 }
 
 .landing-intro h1 {
@@ -50,11 +50,27 @@
   text-underline-offset: 4px;
 }
 
+.sample-stage {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.sample-stage::before {
+  content: "";
+  position: absolute;
+  inset: 12px 12px -10px;
+  z-index: -1;
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
 .sample-report {
   background: var(--surface);
   border: 1px solid var(--border-2);
   border-radius: 12px;
-  box-shadow: 0 16px 36px rgb(0 0 0 / .16);
+  box-shadow: 0 12px 28px rgb(0 0 0 / .11);
   overflow: hidden;
 }
 
@@ -70,7 +86,7 @@
 }
 
 .sample-report-header {
-  background: var(--surface);
+  background: var(--paper-2);
   border-bottom: 1px solid var(--border);
 }
 
@@ -80,12 +96,16 @@
 }
 
 .sample-report-header > span {
-  font: 400 12px/1.5 "DM Mono", monospace;
+  font: 400 11px/1.5 "DM Mono", monospace;
   color: var(--ink-3);
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
 }
 
 .sample-role {
-  padding-block: 16px 10px;
+  padding-block: 18px 13px;
 }
 
 .sample-role > div > span {
@@ -100,9 +120,14 @@
 }
 
 .sample-role-picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--paper-2);
 }
 
 .sample-role-picker[hidden] {
@@ -111,27 +136,47 @@
 
 .marketing-site .sample-role-picker button {
   min-height: 44px;
-  padding-inline: 8px;
+  padding-inline: 10px;
   border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
+  border-radius: 6px;
   background: transparent;
   color: var(--ink-3);
   font-size: 13px;
 }
 
-.sample-role-picker button:hover,
-.sample-role-picker button[aria-pressed="true"] {
-  color: var(--link);
+.marketing-site .sample-role-picker button:hover,
+.marketing-site .sample-role-picker button[aria-pressed="true"] {
+  color: var(--ink);
 }
 
-.sample-role-picker button[aria-pressed="true"] {
-  border-bottom-color: currentColor;
+.marketing-site .sample-role-picker button[aria-pressed="true"] {
+  background: var(--surface);
   font-weight: 600;
 }
 
+@supports selector(:has(*)) {
+  .sample-role-picker::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 3px auto 3px 3px;
+    width: calc(50% - 3px);
+    border: 1px solid var(--border-2);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  .sample-role-picker:has(button:last-child[aria-pressed="true"])::before {
+    transform: translateX(100%);
+  }
+
+  .marketing-site .sample-role-picker button[aria-pressed="true"] {
+    background: transparent;
+  }
+}
+
 .sample-coverage {
-  margin: 0 24px 18px;
+  margin: 0 24px 19px;
 }
 
 .sample-coverage-label {
@@ -147,9 +192,9 @@
 }
 
 .sample-score strong {
-  margin-right: 5px;
+  margin-right: 4px;
   color: var(--ink);
-  font-size: 32px;
+  font-size: clamp(36px, 4vw, 46px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.045em;
@@ -157,7 +202,7 @@
 }
 
 .sample-meter {
-  height: 5px;
+  height: 6px;
   overflow: hidden;
   border-radius: 4px;
   background: var(--paper-3);
@@ -180,7 +225,7 @@
 }
 
 .sample-requirements :is(th, td) {
-  padding: 11px 24px;
+  padding: 10px 24px;
   border-top: 1px solid var(--border);
   font-weight: 500;
 }
@@ -194,10 +239,22 @@
 .sample-requirements td {
   width: 36%;
   color: var(--sage);
+  white-space: nowrap;
 }
 
 .sample-requirements .sample-missing td {
   color: var(--amber);
+}
+
+.sample-requirements td::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: .12em;
 }
 
 .landing-detail {
@@ -434,12 +491,17 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sample-report {
-    animation: report-enter 520ms cubic-bezier(.2, .75, .25, 1) both;
+  .landing-intro-copy {
+    animation: intro-enter 460ms var(--ease-out) both;
   }
 
+  .sample-stage {
+    animation: intro-enter 620ms var(--ease-out) 65ms both;
+  }
+
+  .sample-role-picker::before,
   .sample-meter span {
-    transition: transform 300ms cubic-bezier(.2, .75, .25, 1);
+    transition: transform 330ms var(--ease-out);
   }
 
   .landing-questions summary::after {
@@ -447,16 +509,16 @@
   }
 
   .landing-questions details[open] > p {
-    animation: answer-enter 180ms ease-out both;
+    animation: answer-enter 180ms var(--ease-out) both;
   }
 
-  @keyframes report-enter {
-    from { opacity: .55; transform: translateY(14px); }
+  @keyframes intro-enter {
+    from { opacity: .62; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes answer-enter {
-    from { opacity: .5; transform: translateY(-3px); }
+    from { opacity: .65; transform: translateY(-3px); }
     to { opacity: 1; transform: translateY(0); }
   }
 }
@@ -469,7 +531,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .sample-report,
+  .sample-stage,
   .resume-example,
   .landing-search-form {
     width: 100%;
@@ -495,6 +557,18 @@
 }
 
 @media (max-width: 475px) {
+  .sample-stage::before {
+    inset: 8px 8px -7px;
+  }
+
+  .sample-coverage-label {
+    font-size: 12px;
+  }
+
+  .sample-requirements td {
+    width: 40%;
+  }
+
   .landing-search-controls,
   .resume-example dl > div {
     display: grid;
