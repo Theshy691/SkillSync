@@ -196,7 +196,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 @media (max-width: 640px) {
   .site-header-inner { width: calc(100% - 40px); min-height: 68px; gap: 10px; }
   .site-header .wordmark { font-size: 20px; }
-  .site-header .brand-symbol { display: none; }
   .site-header-actions { gap: 6px; }
   .site-header #logoutBtn > span { display: none; }
   .site-header #logoutBtn { padding: 10px; }
