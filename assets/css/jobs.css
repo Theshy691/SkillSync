@@ -264,6 +264,41 @@
   border-bottom: 1px solid var(--border);
 }
 
+.job-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px -12px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper-2);
+  border-radius: 8px;
+  opacity: 0;
+}
+
+.job-card:focus-within::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .job-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .job-card::before {
+    transition: opacity 180ms ease-out;
+  }
+
+  .refresh-pill-btn:disabled .refresh-icon {
+    animation: refresh-spin .8s linear infinite;
+  }
+
+  @keyframes refresh-spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
 .role-title {
   font-size: 19px;
   font-weight: 600;
